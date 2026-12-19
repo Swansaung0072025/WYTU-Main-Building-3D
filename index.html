@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WYTU Main Building - 3D BIM Model</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0a0f; color: #e8e8ec; min-height: 100vh; }
+        .header { padding: 2rem; text-align: center; border-bottom: 1px solid #2a2a3a; }
+        .header h1 { font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: 600; margin-bottom: 0.5rem; }
+        .header p { color: #888; font-size: 1rem; }
+        .viewer-container { position: relative; width: 100%; height: calc(100vh - 140px); }
+        model-viewer { width: 100%; height: 100%; background: #0a0a0f; }
+        .controls { padding: 1rem 2rem; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; border-top: 1px solid #2a2a3a; }
+        .controls button { background: #1a1a2e; border: 1px solid #3a3a4e; color: #e8e8ec; padding: 0.75rem 1.5rem; border-radius: 6px; cursor: pointer; font-size: 0.9rem; transition: all 0.2s; }
+        .controls button:hover { background: #2a2a4e; border-color: #5a5a7e; }
+        .controls button.active { background: #0066cc; border-color: #0088ff; }
+        .info-panel { padding: 1.5rem 2rem; max-width: 1200px; margin: 0 auto; }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+        .info-card { background: #151525; border: 1px solid #2a2a3a; border-radius: 8px; padding: 1.25rem; }
+        .info-card h3 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: #888; margin-bottom: 0.5rem; }
+        .info-card .value { font-size: 1.5rem; font-weight: 600; color: #fff; }
+        .render-gallery { padding: 2rem; max-width: 1400px; margin: 0 auto; }
+        .render-gallery h2 { margin-bottom: 1.5rem; font-size: 1.5rem; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+        .gallery-item { background: #151525; border: 1px solid #2a2a3a; border-radius: 8px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+        .gallery-item:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+        .gallery-item img { width: 100%; height: 200px; object-fit: cover; display: block; }
+        .gallery-item .caption { padding: 1rem; font-size: 0.9rem; }
+        .gallery-item .caption strong { display: block; margin-bottom: 0.25rem; }
+        .source-links { padding: 2rem; text-align: center; }
+        .source-links a { display: inline-flex; align-items: center; gap: 0.5rem; background: #1a1a2e; border: 1px solid #3a3a4e; color: #e8e8ec; padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 500; transition: all 0.2s; }
+        .source-links a:hover { background: #2a2a4e; border-color: #5a5a7e; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>WYTU Main Building</h1>
+        <p>West Yangon Technological University — Hlaing Thar Yar, Yangon, Myanmar</p>
+    </header>
+
+    <div class="viewer-container">
+        <model-viewer 
+            src="WYTU_Main_Building.glb" 
+            alt="WYTU Main Building 3D model"
+            auto-rotate 
+            camera-controls 
+            tone-mapping="aces"
+            exposure="1.0"
+            shadow-intensity="1.0"
+            environment-image="neutral"
+            loading="lazy">
+        </model-viewer>
+    </div>
+
+    <div class="controls">
+        <button onclick="setView('front')" id="btn-front">Front</button>
+        <button onclick="setView('front34')" id="btn-front34">Front ¾</button>
+        <button onclick="setView('rear')" id="btn-rear">Rear ¾</button>
+        <button onclick="setView('side')" id="btn-side">Side</button>
+        <button onclick="setView('aerial')" id="btn-aerial">Aerial</button>
+        <button onclick="setView('top')" id="btn-top">Top</button>
+        <button onclick="resetView()">Reset</button>
+    </div>
+
+    <div class="info-panel">
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>Location</h3>
+                <div class="value">Hlaing Thar Yar, Yangon</div>
+            </div>
+            <div class="info-card">
+                <h3>Coordinates</h3>
+                <div class="value">16.8786°N, 96.1181°E</div>
+            </div>
+            <div class="info-card">
+                <h3>Floors</h3>
+                <div class="value">3 Stories</div>
+            </div>
+            <div class="info-card">
+                <h3>Footprint</h3>
+                <div class="value">60m × 33m</div>
+            </div>
+            <div class="info-card">
+                <h3>Columns</h3>
+                <div class="value">254 (12×7 grid)</div>
+            </div>
+            <div class="info-card">
+                <h3>IFC Elements</h3>
+                <div class="value">539 Total</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="render-gallery">
+        <h2>Architectural Renders</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="WYTU_Front.png" alt="Front elevation" loading="lazy">
+                <div class="caption"><strong>Front Elevation</strong> Main facade with entrance canopy</div>
+            </div>
+            <div class="gallery-item">
+                <img src="WYTU_Front34.png" alt="Front 3/4 view" loading="lazy">
+                <div class="caption"><strong>Front ¾ Perspective</strong> Three-dimensional form</div>
+            </div>
+            <div class="gallery-item">
+                <img src="WYTU_Rear34.png" alt="Rear 3/4 view" loading="lazy">
+                <div class="caption"><strong>Rear ¾ Perspective</strong> Building depth and context</div>
+            </div>
+            <div class="gallery-item">
+                <img src="WYTU_Side.png" alt="Side elevation" loading="lazy">
+                <div class="caption"><strong>Side Elevation</strong> Longitudinal facade rhythm</div>
+            </div>
+            <div class="gallery-item">
+                <img src="WYTU_Aerial.png" alt="Aerial view" loading="lazy">
+                <div class="caption"><strong>Aerial/Isometric</strong> Roof tanks and parapets</div>
+            </div>
+            <div class="gallery-item">
+                <img src="WYTU_Top.png" alt="Top-down plan" loading="lazy">
+                <div class="caption"><strong>Top-Down Plan</strong> Column grid and corridors</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="source-links">
+        <a href="https://github.com/Swansaung0072025/WYTU-Main-Building-3D" target="_blank">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            View Source on GitHub
+        </a>
+    </div>
+
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+    <script>
+        const viewer = document.querySelector('model-viewer');
+        const views = {
+            front: { orbit: "90deg 75deg 40m", fov: "45deg" },
+            front34: { orbit: "60deg 75deg 40m", fov: "45deg" },
+            rear: { orbit: "-90deg 75deg 40m", fov: "45deg" },
+            side: { orbit: "0deg 75deg 40m", fov: "45deg" },
+            aerial: { orbit: "135deg 60deg 60m", fov: "45deg" },
+            top: { orbit: "0deg 0deg 60m", fov: "45deg" }
+        };
+        
+        function setView(name) {
+            if (views[name]) {
+                viewer.cameraOrbit = views[name].orbit;
+                viewer.fieldOfView = views[name].fov;
+                document.querySelectorAll('.controls button').forEach(b => b.classList.remove('active'));
+                document.getElementById('btn-' + name.replace('front34','front34').replace('rear34','rear')).classList.add('active');
+            }
+        }
+        
+        function resetView() {
+            viewer.cameraOrbit = "90deg 75deg 40m";
+            viewer.fieldOfView = "45deg";
+            document.querySelectorAll('.controls button').forEach(b => b.classList.remove('active'));
+        }
+        
+        document.getElementById('btn-front').classList.add('active');
+    </script>
+</body>
+</html>
